@@ -1,0 +1,60 @@
+# main ブランチに push（PR マージ含む）されたら Cloud Run にデプロイする（たたき）
+#
+# 設定値はリポジトリの Settings > Secrets and variables > Actions > Variables に登録する。
+#   GCP_PROJECT_ID                  例: clp-dxdev-42tokyo-handson
+#   GCP_REGION                      例: asia-northeast1
+#   CLOUD_RUN_SERVICE               例: handson42-team1（チームごとに handson42-team1〜6）
+#   GCP_WORKLOAD_IDENTITY_PROVIDER  例: projects/<本番プロジェクト番号>/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+#   GCP_SERVICE_ACCOUNT             例: handson42-deployer@clp-dxdev-42tokyo-handson.iam.gserviceaccount.com
+#
+# アプリのシークレット（FLASK_SECRET_KEY）は GitHub ではなく
+# Google Cloud の Secret Manager に登録し、Cloud Run に渡す。
+# ベーシック認証の ID・パスワード（BASIC_AUTH_USER・BASIC_AUTH_PASSWORD）も同じく Secret Manager から渡す。
+# ID は6チーム共通（BASIC_AUTH_USER）。パスワードはチームごとに分け、
+# BASIC_AUTH_PASSWORD_<CLOUD_RUN_SERVICE>（例: BASIC_AUTH_PASSWORD_handson42-team1）から読む。
+# この2つがないと、Cloud Run の上ではアプリが開けない（503）。
+# Gemini は API キーを使わず、実行用サービスアカウント（Agent Platform ユーザー）の権限で Vertex AI 経由で呼ぶ。
+#
+# 注意: tests/test_tools.py は穴埋め前は失敗する設計のため、ここでは pytest を実行しない。
+
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation で認証するために必要
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "${{ vars.CLOUD_RUN_SERVICE }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "${{ vars.GCP_REGION }}" \
+            --source . \
+            --allow-unauthenticated \
+            --max-instances 1 \
+            --update-secrets "FLASK_SECRET_KEY=FLASK_SECRET_KEY:latest,BASIC_AUTH_USER=BASIC_AUTH_USER:latest,BASIC_AUTH_PASSWORD=BASIC_AUTH_PASSWORD_${{ vars.CLOUD_RUN_SERVICE }}:latest" \
+            --set-env-vars "GOOGLE_CLOUD_PROJECT=${{ vars.GCP_PROJECT_ID }}" \
+            --service-account "handson42-runtime@clp-dxdev-42tokyo-handson.iam.gserviceaccount.com"

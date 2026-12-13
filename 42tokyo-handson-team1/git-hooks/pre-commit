@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+if ! command -v betterleaks >/dev/null 2>&1; then
+  echo "betterleaks が見つかりません。README を参照してインストールしてください。" >&2
+  exit 1
+fi
+
+config="$(git rev-parse --show-toplevel)/.betterleaks.toml"
+
+# v2で --pre-commit / --staged / --verbose が廃止されたため、メジャーバージョンで呼び分ける。
+# v2正式リリース後にv1の分岐を消す。
+case "$(betterleaks version)" in
+  1.*)
+    betterleaks git --pre-commit --redact --staged --verbose --config "$config"
+    ;;
+  *)
+    git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ \
+      | betterleaks stdin --git-diff --redact --config "$config"
+    ;;
+esac

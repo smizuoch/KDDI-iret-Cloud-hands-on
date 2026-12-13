@@ -1,0 +1,4 @@
+title = "project-starter 共通設定"
+
+[extend]
+useDefault = true

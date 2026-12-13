@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}AIおすすめコンシェルジュ | みやげ横丁{% endblock %}
+{% block content %}
+<h1>AIお土産おすすめコンシェルジュ</h1>
+<p class="hint">贈る相手・予算・アレルギーなどを文章で伝えてみてください。（例: 「職場に配る個包装のお菓子を、予算3000円以内で探しています。卵アレルギーの人がいます」）</p>
+
+<div id="chat-log" class="chat-log"></div>
+
+<form id="chat-form" class="chat-form">
+  <input id="chat-input" type="text" autocomplete="off" placeholder="メッセージを入力..." required>
+  <button type="submit">送信</button>
+</form>
+<button id="chat-reset" class="chat-reset" type="button">会話をリセット</button>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

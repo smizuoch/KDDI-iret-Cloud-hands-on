@@ -1,0 +1,159 @@
+:root {
+  --color-primary: #a85c32;
+  --color-bg: #fdf8f3;
+  --color-card: #ffffff;
+  --color-border: #e6d9c8;
+  --color-text: #3a2e26;
+  --color-muted: #8a7a6c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.site-header .logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.site-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hint {
+  color: var(--color-muted);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.product-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.product-card.out-of-stock {
+  opacity: 0.55;
+}
+
+.product-card h2 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.product-card .category {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin: 0 0 8px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+
+.product-card .stock,
+.product-card .wrap,
+.product-card .allergens {
+  font-size: 0.85rem;
+  margin: 2px 0;
+}
+
+.product-card .description {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+.chat-log {
+  min-height: 320px;
+  max-height: 480px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.chat-message {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.chat-message .role {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 2px;
+}
+
+.chat-message.user {
+  text-align: right;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.chat-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat-reset {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}商品一覧 | みやげ横丁{% endblock %}
+{% block content %}
+<h1>商品一覧</h1>
+<p class="hint">
+  どれを選べばいいか迷ったら、<a href="{{ url_for('main.chat_page') }}">AIおすすめコンシェルジュ</a>に相談してみましょう。
+</p>
+
+<div class="product-grid">
+  {% for p in products %}
+  <div class="product-card {{ 'out-of-stock' if p.stock == 0 else '' }}">
+    <h2>{{ p.name }}</h2>
+    <p class="category">{{ p.category }}</p>
+    <p class="price">{{ "{:,}".format(p.price) }}円</p>
+    <p class="stock">
+      {% if p.stock > 0 %}在庫: {{ p.stock }}点{% else %}在庫切れ{% endif %}
+    </p>
+    <p class="wrap">{{ "個包装あり" if p.individually_wrapped else "個包装なし" }}</p>
+    <p class="allergens">
+      アレルゲン: {% if p.allergens %}{{ p.allergens | join(", ") }}{% else %}なし{% endif %}
+    </p>
+    <p class="description">{{ p.description }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

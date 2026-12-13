@@ -1,0 +1,152 @@
+[
+  {
+    "id": "wagashi001",
+    "name": "抹茶どら焼き",
+    "category": "和菓子",
+    "price": 900,
+    "stock": 20,
+    "individually_wrapped": true,
+    "allergens": ["卵", "小麦"],
+    "description": "宇治抹茶を使った自家製あんを、ふんわり生地で包んだ定番どら焼き。"
+  },
+  {
+    "id": "wagashi002",
+    "name": "カステラ饅頭",
+    "category": "和菓子",
+    "price": 1200,
+    "stock": 15,
+    "individually_wrapped": true,
+    "allergens": ["たまご", "小麦"],
+    "description": "ふわふわカステラ生地で餡を包んだ、老舗菓子店自慢の一品。"
+  },
+  {
+    "id": "wagashi003",
+    "name": "こしあん最中",
+    "category": "和菓子",
+    "price": 800,
+    "stock": 30,
+    "individually_wrapped": true,
+    "allergens": [],
+    "description": "パリッとした皮と上品なこしあんが人気の最中。"
+  },
+  {
+    "id": "wagashi004",
+    "name": "黒糖ふ菓子",
+    "category": "和菓子",
+    "price": 600,
+    "stock": 0,
+    "individually_wrapped": true,
+    "allergens": ["小麦"],
+    "description": "黒糖の優しい甘さが広がる、昔ながらの麩菓子。"
+  },
+  {
+    "id": "wagashi005",
+    "name": "みたらし団子セット",
+    "category": "和菓子",
+    "price": 1500,
+    "stock": 10,
+    "individually_wrapped": false,
+    "allergens": ["小麦", "大豆"],
+    "description": "甘辛いたれが絡む、もちもち食感のみたらし団子。"
+  },
+  {
+    "id": "yougashi001",
+    "name": "バター卵クッキー",
+    "category": "洋菓子",
+    "price": 1000,
+    "stock": 25,
+    "individually_wrapped": true,
+    "allergens": ["卵", "乳", "小麦"],
+    "description": "卵とバターの風味を存分に効かせた焼き菓子。"
+  },
+  {
+    "id": "yougashi002",
+    "name": "濃厚チーズケーキ（カップ）",
+    "category": "洋菓子",
+    "price": 1800,
+    "stock": 12,
+    "individually_wrapped": true,
+    "allergens": ["卵", "乳", "小麦"],
+    "description": "個包装カップ入りの濃厚チーズケーキ。配り物にも便利。"
+  },
+  {
+    "id": "yougashi003",
+    "name": "フルーツマカロン詰め合わせ",
+    "category": "洋菓子",
+    "price": 2200,
+    "stock": 8,
+    "individually_wrapped": true,
+    "allergens": ["卵", "乳"],
+    "description": "彩り鮮やかなマカロンの詰め合わせ。贈答用に人気。"
+  },
+  {
+    "id": "yougashi004",
+    "name": "焼き菓子フィナンシェ",
+    "category": "洋菓子",
+    "price": 1300,
+    "stock": 18,
+    "individually_wrapped": true,
+    "allergens": ["卵", "乳", "小麦", "アーモンド"],
+    "description": "アーモンドの香ばしさが際立つ、しっとり焼き菓子。"
+  },
+  {
+    "id": "yougashi005",
+    "name": "プレーンラスク",
+    "category": "洋菓子",
+    "price": 700,
+    "stock": 40,
+    "individually_wrapped": true,
+    "allergens": ["小麦", "乳"],
+    "description": "サクサク食感で軽い食べ口のラスク。大人数配布に最適。"
+  },
+  {
+    "id": "otsumami001",
+    "name": "ご当地辛口せんべい",
+    "category": "おつまみ・特産品",
+    "price": 850,
+    "stock": 22,
+    "individually_wrapped": true,
+    "allergens": ["小麦", "大豆"],
+    "description": "ピリ辛で後引く味わいのご当地限定せんべい。"
+  },
+  {
+    "id": "otsumami002",
+    "name": "炙り焼き鳥缶詰セット",
+    "category": "おつまみ・特産品",
+    "price": 2500,
+    "stock": 5,
+    "individually_wrapped": false,
+    "allergens": [],
+    "description": "お酒のお供にも喜ばれる、地元名産の焼き鳥缶詰セット。"
+  },
+  {
+    "id": "otsumami003",
+    "name": "大定番 ご当地せんべい（人気No.1）",
+    "category": "おつまみ・特産品",
+    "price": 1100,
+    "stock": 0,
+    "individually_wrapped": true,
+    "allergens": ["小麦", "大豆"],
+    "description": "長年愛される看板商品。現在、人気につき在庫切れ中。"
+  },
+  {
+    "id": "otsumami004",
+    "name": "珍味ピーナッツ味噌",
+    "category": "おつまみ・特産品",
+    "price": 950,
+    "stock": 16,
+    "individually_wrapped": true,
+    "allergens": ["落花生", "大豆"],
+    "description": "ご飯のお供にもお酒のアテにもなる甘辛ピーナッツ味噌。"
+  },
+  {
+    "id": "otsumami005",
+    "name": "特産品 乾燥ホタテ貝柱",
+    "category": "おつまみ・特産品",
+    "price": 3200,
+    "stock": 9,
+    "individually_wrapped": false,
+    "allergens": ["えび", "かに"],
+    "description": "旨味が凝縮された乾燥ホタテ貝柱。※製造ラインで甲殻類を使用。"
+  }
+]
