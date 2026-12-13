@@ -88,3 +88,54 @@ for (const width of [1400, 390]) {
     assert.deepEqual(errors, []);
   });
 }
+
+test('400画面から元のジャンルとページに戻れる', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  const original = new URL('/?category=洋菓子&limit=3&page=2', baseURL).href;
+  await page.goto(original);
+  const response = await page.goto(new URL('/?limit=101', baseURL).href);
+  assert.equal(response.status(), 400);
+  if (process.env.CATALOG_SCREENSHOTS) {
+    await page.screenshot({path: process.env.CATALOG_SCREENSHOTS + '/400.png'});
+  }
+  await page.getByRole('button', {name: '前のページに戻る'}).click();
+  await page.waitForURL(original);
+  assert.deepEqual(await productIDs(page), ['yougashi004', 'yougashi005']);
+  assert.equal(await page.locator('[name=category]:checked').inputValue(), '洋菓子');
+});
+
+for (const javaScriptEnabled of [true, false]) {
+  test('不正なURLを直接開いても商品一覧に戻れる JS=' + javaScriptEnabled, async t => {
+    const page = await browser.newPage({javaScriptEnabled, viewport: {width: 390, height: 844}});
+    t.after(() => page.close());
+    page.setDefaultTimeout(5000);
+    const response = await page.goto(new URL('/?budget=-1', baseURL).href);
+    assert.equal(response.status(), 400);
+    assert.equal(await page.getByRole('button', {name: '前のページに戻る'}).count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole('link', {name: '商品一覧に戻る'}).click();
+    await page.waitForURL(new URL('/', baseURL).href);
+    assert.deepEqual(await productIDs(page), ['wagashi001', 'wagashi002', 'wagashi003']);
+  });
+}
+
+test('絞り込み通信の400から直前に表示できた一覧を復元する', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  await page.goto(baseURL);
+  await change(page, () => page.locator('[data-budget="800"]').click());
+  const previous = page.url();
+  const ids = ['wagashi003', 'yougashi005'];
+  assert.deepEqual(await productIDs(page), ids);
+  await page.route('**/*fragment=results*', route => route.fulfill({status: 400}), {times: 1});
+  await page.locator('[data-budget="1500"]').click();
+  await page.getByText('絞り込み条件を確認してください。').waitFor();
+  const restore = page.getByRole('link', {name: '直前の一覧に戻る'});
+  await Promise.all([page.waitForEvent('load'), restore.click()]);
+  assert.equal(page.url(), previous);
+  assert.equal(await page.locator('#budget').inputValue(), '800');
+  assert.deepEqual(await productIDs(page), ids);
+});

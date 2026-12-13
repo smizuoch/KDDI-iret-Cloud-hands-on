@@ -1,0 +1,17 @@
+{% extends "catalog_base.html" %}
+{% block title %}絞り込み条件エラー（400） | みやげ横丁{% endblock %}
+{% block head %}
+{{ super() }}
+<script defer src="{{ url_for('static', filename='js/bad-request.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="empty recovery">
+  <strong>400 Bad Request</strong>
+  <h1>絞り込み条件を確認してください</h1>
+  <p>指定された条件では商品を表示できません。<br>商品一覧に戻ると、条件をリセットできます。</p>
+  <div class="recovery-actions">
+    <button type="button" id="go-back" hidden>前のページに戻る</button>
+    <a href="{{ url_for('main.index') }}">商品一覧に戻る</a>
+  </div>
+</section>
+{% endblock %}

@@ -93,7 +93,7 @@ label span { display: flex; align-items: center; justify-content: center; min-he
 #results, #problem, .list-head, .genres { grid-column: 2; }
 #results[aria-busy] { visibility: hidden; }
 #problem { color: var(--accent); }
-#problem button { text-decoration: underline; }
+#problem button, #problem a { text-decoration: underline; margin-left: 8px; }
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .item { display: flex; flex-direction: column; overflow: hidden; }
 .item img, .no-photo { width: 100%; aspect-ratio: 1.12; height: auto; object-fit: cover; }
@@ -115,6 +115,14 @@ label span { display: flex; align-items: center; justify-content: center; min-he
 .empty > .icon { color: var(--muted); width: 36px; height: 36px; }
 .empty h2 { font-size: 18px; margin: 16px 0 4px; }
 .empty .reset { display: inline-flex; margin-top: 20px; font-size: 14px; color: var(--accent); font-weight: bold; }
+.recovery { width: min(100%, 580px); margin: 5vh auto; }
+.recovery strong { color: var(--accent); letter-spacing: .05em; }
+.recovery h1 { margin: 12px 0; font-size: clamp(18px, 4vw, 24px); }
+.recovery p { line-height: 1.8; color: var(--muted); }
+.recovery-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.recovery-actions > * { padding: 11px 18px; border: 1px solid var(--accent); border-radius: 24px; font-weight: 700; color: var(--accent); }
+.recovery-actions a { background: var(--accent); color: white; }
+.recovery-actions > :hover { text-decoration: underline; }
 
 @media (max-width: 1100px) {
   .site-main { column-gap: 20px; grid-template-columns: 248px minmax(0,1fr); }

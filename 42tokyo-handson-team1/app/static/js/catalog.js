@@ -56,8 +56,10 @@ async function refresh() {
   const url = searchURL();
   const controller = new AbortController();
   current = controller;
+  let invalid = false;
   try {
     const response = await fetch(url.href + '&fragment=results', {signal: controller.signal});
+    invalid = response.status === 400;
     if (!response.ok) throw new Error('Search failed');
     const html = await response.text();
     if (controller.signal.aborted) return;
@@ -68,6 +70,12 @@ async function refresh() {
     if (controller.signal.aborted) return;
     results.replaceChildren();
     document.querySelector('#summary').textContent = '';
+    problem.querySelector('span').textContent = invalid
+      ? '絞り込み条件を確認してください。'
+      : '商品を取得できませんでした。';
+    problem.querySelector('button').hidden = invalid;
+    // URL は検索成功時だけ更新されるため、直前の条件とページ番号を復元できる。
+    problem.querySelector('a').href = location.pathname + location.search;
     problem.hidden = false;
   } finally {
     if (!controller.signal.aborted) results.removeAttribute('aria-busy');

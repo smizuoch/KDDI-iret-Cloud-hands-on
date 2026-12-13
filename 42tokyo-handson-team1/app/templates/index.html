@@ -1,20 +1,8 @@
-{% extends "base.html" %}
+{% extends "catalog_base.html" %}
 {% from "_catalog_macros.html" import icon, summary %}
-{% block title %}商品一覧 | みやげ横丁{% endblock %}
 {% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/catalog.css') }}">
+{{ super() }}
 <script defer src="{{ url_for('static', filename='js/catalog.js') }}"></script>
-{% endblock %}
-{% block header %}
-<header class="shop-header">
-  <div class="shop-bar">
-    <a class="brand" href="{{ url_for('main.index') }}">{{ icon('gift') }}みやげ横丁</a>
-    <nav aria-label="メイン">
-      <a href="{{ url_for('main.index') }}" aria-current="page">{{ icon('layout-grid') }}商品一覧</a>
-      <a href="{{ url_for('main.chat_page') }}">{{ icon('message-circle') }}<span>AIおすすめコンシェルジュ</span><b>AIチャット</b></a>
-    </nav>
-  </div>
-</header>
 {% endblock %}
 {% block content %}
 <form id="catalog" method="get" action="{{ url_for('main.index') }}">
@@ -85,6 +73,10 @@
   </fieldset>
   <noscript><button type="submit">条件を適用</button></noscript>
 </form>
-<div id="problem" role="alert" hidden>商品を取得できませんでした。<button type="submit" form="catalog">再試行</button></div>
+<div id="problem" role="alert" hidden>
+  <span>商品を取得できませんでした。</span>
+  <button type="submit" form="catalog">再試行</button>
+  <a href="{{ url_for('main.index') }}">直前の一覧に戻る</a>
+</div>
 <div id="results">{% include "_results.html" %}</div>
 {% endblock %}
