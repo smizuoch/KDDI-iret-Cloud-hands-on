@@ -1,0 +1,7 @@
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='lucide.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro summary(total, start, count) -%}
+{% if total %}全{{ total }}件中 {{ start + 1 }}〜{{ start + count }}件{% else %}0件{% endif %}
+{%- endmacro %}

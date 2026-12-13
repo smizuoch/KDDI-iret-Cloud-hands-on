@@ -1,0 +1,43 @@
+{% from "_catalog_macros.html" import icon, summary %}
+<div class="cards" data-summary="{{ summary(total, start, products|length) }}">
+  {% for p in products %}
+  <article class="item" data-id="{{ p.id }}">
+    {% if p.id in photo_ids %}
+    <img src="{{ url_for('static', filename='products/' + p.id + '.webp') }}" width="302" height="302" alt="{{ p.name }}のイメージ">
+    {% else %}
+    <div class="no-photo">{{ icon('gift') }}</div>
+    {% endif %}
+    <div class="item-body">
+      <div class="meta">
+        <span>{{ p.category }}</span>
+        <span class="pack">{{ icon('package') }}個包装{{ 'あり' if p.individually_wrapped else 'なし' }}</span>
+      </div>
+      <h2>{{ p.name }}</h2>
+      <div class="price-line"><strong>¥ {{ '{:,}'.format(p.price) }}</strong><span>在庫 {{ p.stock }} 点</span></div>
+      <p>{{ p.description }}</p>
+      <div class="ingredients">アレルゲン<span>{{ p.allergens|join('・') if p.allergens else '未登録' }}</span></div>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty">
+    {{ icon('search-x') }}
+    <h2>条件に合う商品がありません</h2>
+    <p>予算やジャンルを変更してみてください。</p>
+    <a href="{{ url_for('main.index') }}" class="reset">条件をリセット</a>
+  </div>
+  {% endfor %}
+</div>
+{% if pages > 1 %}
+<nav class="pagination" aria-label="ページ切り替え">
+  {% if page > 1 %}<a href="{{ page_url(page - 1) }}" aria-label="前のページ">{{ icon('chevron-left') }}</a>
+  {% else %}<span aria-disabled="true">{{ icon('chevron-left') }}</span>{% endif %}
+  {% for n in range(1, pages + 1) %}
+    {% if n == page %}<span aria-current="page">{{ n }}</span>
+    {% elif pages <= 5 or n == 1 or n == pages or (n - page)|abs <= 1 %}<a href="{{ page_url(n) }}">{{ n }}</a>
+    {% elif (n - page)|abs == 2 %}<span class="gap">…</span>{% endif %}
+  {% endfor %}
+  {% if page < pages %}<a href="{{ page_url(page + 1) }}" aria-label="次のページ">{{ icon('chevron-right') }}</a>
+  {% else %}<span aria-disabled="true">{{ icon('chevron-right') }}</span>{% endif %}
+</nav>
+{% endif %}
+{% if products %}<p class="photo-note">写真はイメージです。アレルゲンは登録情報を表示しています。</p>{% endif %}

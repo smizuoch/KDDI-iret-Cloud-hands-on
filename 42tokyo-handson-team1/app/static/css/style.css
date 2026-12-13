@@ -50,53 +50,6 @@ body {
   color: var(--color-muted);
 }
 
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.product-card {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
-}
-
-.product-card.out-of-stock {
-  opacity: 0.55;
-}
-
-.product-card h2 {
-  font-size: 1.05rem;
-  margin: 0 0 4px;
-}
-
-.product-card .category {
-  color: var(--color-muted);
-  font-size: 0.85rem;
-  margin: 0 0 8px;
-}
-
-.product-card .price {
-  font-weight: bold;
-  margin: 0 0 4px;
-}
-
-.product-card .stock,
-.product-card .wrap,
-.product-card .allergens {
-  font-size: 0.85rem;
-  margin: 2px 0;
-}
-
-.product-card .description {
-  font-size: 0.85rem;
-  margin-top: 8px;
-  color: var(--color-muted);
-}
-
 .chat-log {
   min-height: 320px;
   max-height: 480px;
