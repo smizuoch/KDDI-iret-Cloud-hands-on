@@ -1,26 +1,90 @@
 {% extends "base.html" %}
+{% from "_catalog_macros.html" import icon, summary %}
 {% block title %}商品一覧 | みやげ横丁{% endblock %}
-{% block content %}
-<h1>商品一覧</h1>
-<p class="hint">
-  どれを選べばいいか迷ったら、<a href="{{ url_for('main.chat_page') }}">AIおすすめコンシェルジュ</a>に相談してみましょう。
-</p>
-
-<div class="product-grid">
-  {% for p in products %}
-  <div class="product-card {{ 'out-of-stock' if p.stock == 0 else '' }}">
-    <h2>{{ p.name }}</h2>
-    <p class="category">{{ p.category }}</p>
-    <p class="price">{{ "{:,}".format(p.price) }}円</p>
-    <p class="stock">
-      {% if p.stock > 0 %}在庫: {{ p.stock }}点{% else %}在庫切れ{% endif %}
-    </p>
-    <p class="wrap">{{ "個包装あり" if p.individually_wrapped else "個包装なし" }}</p>
-    <p class="allergens">
-      アレルゲン: {% if p.allergens %}{{ p.allergens | join(", ") }}{% else %}なし{% endif %}
-    </p>
-    <p class="description">{{ p.description }}</p>
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalog.css') }}">
+<script defer src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+{% endblock %}
+{% block header %}
+<header class="shop-header">
+  <div class="shop-bar">
+    <a class="brand" href="{{ url_for('main.index') }}">{{ icon('gift') }}みやげ横丁</a>
+    <nav aria-label="メイン">
+      <a href="{{ url_for('main.index') }}" aria-current="page">{{ icon('layout-grid') }}商品一覧</a>
+      <a href="{{ url_for('main.chat_page') }}">{{ icon('message-circle') }}<span>AIおすすめコンシェルジュ</span><b>AIチャット</b></a>
+    </nav>
   </div>
-  {% endfor %}
-</div>
+</header>
+{% endblock %}
+{% block content %}
+<form id="catalog" method="get" action="{{ url_for('main.index') }}">
+  <aside class="filters">
+    <div class="filter-head">
+      <h2>{{ icon('sliders-horizontal') }}絞り込み</h2>
+      <button type="button" id="expand" aria-expanded="true" aria-controls="choices">
+        {{ icon('sliders-horizontal') }}絞り込み{{ icon('chevron-down') }}
+      </button>
+      <a class="reset" href="{{ url_for('main.index') }}">{{ icon('rotate-ccw') }}リセット</a>
+    </div>
+    <div id="choices">
+      <section>
+        <div class="budget-row">
+          <label for="budget">予算上限</label>
+          <output for="budget" id="budget-label">{{ '指定なし' if budget is none else '{:,}円'.format(budget) }}</output>
+        </div>
+        <input type="range" id="budget" name="budget" min="0" max="{{ max_price + 1 }}"
+               value="{{ budget if budget is not none else max_price + 1 }}">
+        <div class="range-ends"><span>0円</span><span>指定なし</span></div>
+        <div class="presets">
+          {% for amount in (800, 1500, 3000) if amount <= max_price %}
+          <button type="button" data-budget="{{ amount }}" aria-pressed="{{ 'true' if amount == budget else 'false' }}">{{ '{:,}'.format(amount) }}円</button>
+          {% endfor %}
+        </div>
+      </section>
+      <fieldset>
+        <legend>個包装</legend>
+        <div class="segments">
+          {% for value, label in [('', 'すべて'), ('yes', 'あり'), ('no', 'なし')] %}
+          <label><input type="radio" name="wrap" value="{{ value }}" {% if wrap == value %}checked{% endif %}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>除外するアレルゲン</legend>
+        <div class="allergens">
+          {% for name in allergens %}
+          <label>
+            <input type="checkbox" name="allergen" value="{{ name }}" {% if name in excluded %}checked{% endif %}>
+            <span>{{ icon('check') }}{{ name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="note">選んだ品目を含む商品と、アレルゲン情報が未登録の商品を除きます。</p>
+      </fieldset>
+    </div>
+  </aside>
+
+  <div class="list-head">
+    <div class="list-title">
+      <h1>商品一覧</h1>
+      <span id="summary" role="status">{{ summary(total, start, products|length) }}</span>
+    </div>
+    <div class="limit">
+      <label for="limit">表示件数</label>
+      <input id="limit" type="range" name="limit" min="{{ min_limit }}" max="{{ max_limit }}" value="{{ limit }}">
+      <output id="limit-label" for="limit">{{ limit }}件</output>
+    </div>
+  </div>
+  <fieldset class="genres" aria-label="商品ジャンル">
+    {% for name in [none] + categories|list %}
+    <label>
+      <input type="radio" name="category" value="{{ name or '' }}" {% if category == name %}checked{% endif %}>
+      <span>{{ name or 'すべて' }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <noscript><button type="submit">条件を適用</button></noscript>
+</form>
+<div id="problem" role="alert" hidden>商品を取得できませんでした。<button type="submit" form="catalog">再試行</button></div>
+<div id="results">{% include "_results.html" %}</div>
 {% endblock %}
