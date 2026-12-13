@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import google.auth.exceptions
-from flask import Blueprint, abort, jsonify, render_template, request, session, url_for
+from flask import Blueprint, jsonify, render_template, request, session, url_for
 from google.genai import errors as genai_errors
 
 from .agent import ProjectNotConfiguredError, run_agent
@@ -32,7 +32,7 @@ def index():
             individually_wrapped={"": None, "yes": True, "no": False}[wrap],
         )
     except (ValueError, KeyError):
-        abort(400, description="絞り込み条件を確認してください。")
+        return render_template("bad_request.html"), 400
 
     total = len(matches)
     pages = max(1, (total + limit - 1) // limit)

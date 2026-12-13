@@ -76,7 +76,22 @@ def test_egg_and_unknown_information(client, egg):
 def test_invalid_filters_do_not_show_unfiltered_items(client, params):
     response = client.get("/", query_string=params)
     assert response.status_code == 400
-    assert b"data-id=" not in response.data
+    html = response.get_data(as_text=True)
+    assert "data-id=" not in html
+    assert 'href="/">商品一覧に戻る</a>' in html
+    assert "絞り込み条件を確認してください" in html
+
+
+def test_bad_request_does_not_link_to_external_referrer(client):
+    response = client.get("/?limit=101", headers={"Referer": "https://example.org/"})
+    assert response.status_code == 400
+    assert b"example.org" not in response.data
+
+
+def test_invalid_chat_message_still_returns_json(client):
+    response = client.post("/api/chat", json={"message": " "})
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "message is required"}
 
 
 @pytest.mark.parametrize("params", [

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_catalog_macros.html" import icon %}
+{% block title %}商品一覧 | みやげ横丁{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalog.css') }}">
+{% endblock %}
+{% block header %}
+<header class="shop-header">
+  <div class="shop-bar">
+    <a class="brand" href="{{ url_for('main.index') }}">{{ icon('gift') }}みやげ横丁</a>
+    <nav aria-label="メイン">
+      <a href="{{ url_for('main.index') }}" aria-current="page">{{ icon('layout-grid') }}商品一覧</a>
+      <a href="{{ url_for('main.chat_page') }}">{{ icon('message-circle') }}<span>AIおすすめコンシェルジュ</span><b>AIチャット</b></a>
+    </nav>
+  </div>
+</header>
+{% endblock %}
